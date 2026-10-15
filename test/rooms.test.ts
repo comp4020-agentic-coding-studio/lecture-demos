@@ -78,3 +78,36 @@ describe("rooms", () => {
     expect(refused.status).toBe(404);
   });
 });
+
+describe("front page feed", () => {
+  it("announces a card added in any room and lists it, with its room, on the front page", async () => {
+    const cy = await signUp("cy");
+    const di = await signUp("di");
+
+    const created = await post("/?/create", { name: "garage sale" }, cy);
+    const roomPath = created.headers.get("location")!;
+
+    // Di has the front page open, not the room
+    const stream = await fetch(new URL("/feed", baseUrl), { headers: { cookie: di } });
+    expect(stream.headers.get("content-type")).toBe("text/event-stream");
+    const reader = stream.body!.getReader();
+    const decoder = new TextDecoder();
+    const changed = (async () => {
+      let seen = "";
+      while (!seen.includes("data: changed")) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        seen += decoder.decode(value);
+      }
+      return seen;
+    })();
+
+    await post(`${roomPath}?/add`, { text: "free couch, must collect" }, cy);
+    expect(await changed).toContain("data: changed");
+    await reader.cancel();
+
+    const home = await (await fetch(baseUrl, { headers: { cookie: di } })).text();
+    expect(home).toContain("free couch, must collect");
+    expect(home).toContain("garage sale");
+  });
+});

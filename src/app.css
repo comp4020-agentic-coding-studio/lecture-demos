@@ -1,19 +1,29 @@
+/* Craigslist, circa forever: Times, white, browser-blue links that turn
+   purple once visited, grey boxes with hairline borders, nothing rounded. */
 :root {
-	color-scheme: light dark;
-	font-family: system-ui, sans-serif;
-	line-height: 1.5;
-	--accent: #be830e;
-	--muted: color-mix(in oklab, currentColor 60%, transparent);
-	--line: color-mix(in oklab, currentColor 20%, transparent);
+	color-scheme: light;
+	font-family: 'Times New Roman', Times, serif;
+	font-size: 16px;
+	line-height: 1.35;
+	color: #222;
+	background: #fff;
+	--link: #00c;
+	--visited: #551a8b;
+	--purple: #800080;
+	--accent: var(--link);
+	--muted: #777;
+	--line: #ccc;
+	--box: #eee;
 }
 
 body {
 	margin: 0;
+	background: #fff;
 }
 
 header,
 main {
-	max-inline-size: 48rem;
+	max-inline-size: 60rem;
 	margin-inline: auto;
 	padding-inline: 1rem;
 }
@@ -21,10 +31,11 @@ main {
 header nav {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1rem;
+	gap: 0.25rem 1rem;
 	align-items: center;
-	padding-block: 1rem;
+	padding-block: 0.4rem;
 	border-block-end: 1px solid var(--line);
+	font-size: 0.9rem;
 }
 
 header nav .who {
@@ -33,7 +44,21 @@ header nav .who {
 }
 
 a {
-	color: var(--accent);
+	color: var(--link);
+	text-decoration: none;
+}
+
+a:visited {
+	color: var(--visited);
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+h1,
+h2 {
+	font-weight: normal;
 }
 
 form.inline {
@@ -46,20 +71,20 @@ input[type='text'],
 input[type='email'],
 input[type='password'] {
 	font: inherit;
-	padding: 0.4rem 0.6rem;
-	border: 1px solid var(--line);
-	border-radius: 0.3rem;
+	padding: 0.15rem 0.3rem;
+	border: 1px solid #999;
+	border-radius: 0;
 	min-inline-size: 0;
 	flex: 1;
 }
 
 button {
-	font: inherit;
-	padding: 0.4rem 0.8rem;
-	border: 1px solid var(--accent);
-	border-radius: 0.3rem;
-	background: none;
-	color: inherit;
+	font: 0.9rem system-ui, sans-serif;
+	padding: 0.15rem 0.6rem;
+	border: 1px solid #999;
+	border-radius: 0;
+	background: linear-gradient(#fff, #ddd);
+	color: #222;
 	cursor: pointer;
 }
 
@@ -71,8 +96,8 @@ ul.rooms {
 
 ul.cards li,
 ul.rooms li {
-	padding-block: 0.6rem;
-	border-block-end: 1px solid var(--line);
+	padding-block: 0.4rem;
+	border-block-end: 1px dotted var(--line);
 }
 
 .meta {
@@ -81,7 +106,7 @@ ul.rooms li {
 }
 
 .error {
-	color: #c0392b;
+	color: #c00;
 }
 
 .visually-hidden {
@@ -91,4 +116,160 @@ ul.rooms li {
 	overflow: hidden;
 	clip-path: inset(50%);
 	white-space: nowrap;
+}
+
+/* the front page: a left rail, then boxes of links */
+
+.cl-home {
+	display: grid;
+	grid-template-columns: 11rem 1fr;
+	gap: 1.5rem;
+	padding-block: 1rem;
+}
+
+.cl-left {
+	font-size: 0.9rem;
+}
+
+.cl-logo {
+	margin: 0 0 1rem;
+	font-size: 1.6rem;
+}
+
+.cl-logo a,
+.cl-logo a:visited {
+	color: var(--purple);
+}
+
+.cl-post {
+	display: grid;
+	gap: 0.3rem;
+	margin-block-end: 1rem;
+}
+
+.cl-post label {
+	color: var(--link);
+}
+
+.cl-links {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+	display: grid;
+	gap: 0.3rem;
+}
+
+.cl-centre h1 {
+	margin: 0 0 0.75rem;
+	font-size: 1.5rem;
+	text-align: center;
+}
+
+.cl-box {
+	margin-block-end: 1rem;
+}
+
+.cl-box h2 {
+	margin: 0;
+	padding: 0.1rem 0.4rem;
+	font-size: 1rem;
+	font-weight: bold;
+	text-align: center;
+	background: var(--box);
+	border: 1px solid var(--line);
+}
+
+.cl-box h2 a,
+.cl-box h2 a:visited {
+	color: var(--link);
+}
+
+.cl-box > p {
+	padding-inline: 0.4rem;
+}
+
+.cl-cols {
+	list-style: none;
+	margin: 0;
+	padding: 0.3rem 0.4rem;
+	columns: 3 10rem;
+	column-gap: 1.5rem;
+	font-size: 0.9rem;
+}
+
+.cl-cols li {
+	break-inside: avoid;
+}
+
+.cl-count,
+.cl-where,
+.cl-by {
+	color: var(--muted);
+	font-size: 0.85em;
+}
+
+.cl-feed {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.cl-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.4rem;
+	align-items: baseline;
+	padding: 0.3rem 0.4rem;
+	border-block-end: 1px solid #eee;
+}
+
+.cl-row::before {
+	content: '☆';
+	color: var(--muted);
+}
+
+.cl-row time {
+	color: var(--muted);
+	font-size: 0.85em;
+	min-inline-size: 7.5em;
+}
+
+.cl-row del {
+	color: var(--muted);
+}
+
+.cl-tag {
+	font: bold 0.7rem system-ui, sans-serif;
+	padding-inline: 0.25rem;
+	text-transform: lowercase;
+}
+
+.cl-created {
+	color: #fff;
+	background: #c60;
+}
+
+.cl-edited {
+	color: #fff;
+	background: #080;
+}
+
+.cl-deleted {
+	color: #fff;
+	background: #888;
+}
+
+.cl-by {
+	margin-inline-start: auto;
+}
+
+@media (max-width: 40rem) {
+	.cl-home {
+		grid-template-columns: 1fr;
+		gap: 0.5rem;
+	}
+
+	.cl-by {
+		margin-inline-start: 0;
+	}
 }

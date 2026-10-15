@@ -30,9 +30,10 @@ from Week 10 it is a set of shared rooms of cards in
 <https://lecture-demos.fly.dev/>: sign-in with
 [better-auth](https://www.better-auth.com/), SQLite through
 [Drizzle](https://orm.drizzle.team/), and server-sent events so everyone in a
-room sees each change. Every request, and every thing a person does, writes one
-line to the log that `fly logs` shows. The static half's artefacts went out with
-the weeks they were built for.
+room sees each change. The front page, dressed as a classifieds site, carries
+a live feed of every card created, edited or deleted in any room. Every request,
+and every thing a person does, writes one line to the log that `fly logs` shows.
+The static half's artefacts went out with the weeks they were built for.
 
 ## Follow along
 
