@@ -16,7 +16,7 @@ The **artefact** — the app itself, and whatever tests came with it — is repl
 most weeks, and from Week 3 on it is usually vendored rather than written here:
 a hall-of-fame prototype from the previous crit, copied in whole from its public
 repo, so a lecture starts from something that already works instead of from a
-blank page. The **harness** — `CLAUDE.md`, the invariants in `spec/`, the CI
+blank page. The **harness** — `AGENTS.md`, the invariants in `spec/`, the CI
 workflow and the build tooling — accumulates all semester.
 
 From Week 7 the tree is the course's full-stack starter,
