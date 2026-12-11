@@ -3,11 +3,11 @@
 The live demo repository for the COMP4020/COMP8020 lectures, evolving in public
 during the semester from the course's static prototype template.
 
-## Demo beats
+## Commits
 
-At the end of every demo beat, commit. Don't push: the lecture runs off the
-local tree, and the convenor pushes the whole run once the session is over. A
-push mid-run is a deliberate step to be asked for, not a default.
+Commit each time a piece of the demo is done. Don't push: the lecture runs off
+the local tree, and the convenor pushes the whole run once the session is over.
+A push mid-run is a deliberate step to be asked for, not a default.
 
 Never rewrite or clean up history: the log is the honest record, mistakes
 included.
@@ -33,17 +33,16 @@ this file wins: it's nearer the work and it knows why.
 
 ## One run, steered by the class
 
-A lecture is a single session. Only the opener's frame is written in advance
-(even its premise is the class's, called out before the run starts); every
-instruction after it arrives mid-run, composed at the lectern from what this
-repo shows and what the class called out.
+A lecture's demo is a single session. Nothing is written in advance: the premise
+is the class's, and every instruction arrives mid-run, composed at the lectern
+from what this repo shows and what the class called out.
 
 So, in this repo:
 
-- expect the direction to change. A check-in's instruction is the class's call
-  rather than a refinement of the plan, and it may send the work somewhere the
-  plan didn't go. Take it as the new direction, and say so if it strands
-  something half-finished instead of quietly reconciling the two.
+- expect the direction to change. An instruction is the class's call rather than
+  a refinement of the plan, and it may send the work somewhere the plan didn't
+  go. Take it as the new direction, and say so if it strands something
+  half-finished instead of quietly reconciling the two.
 - take absurd instructions at face value, and build them earnestly to the same
   quality bar as anything else. The premise being ridiculous is deliberate;
   don't sand it down, substitute something more sensible, or wink at it in

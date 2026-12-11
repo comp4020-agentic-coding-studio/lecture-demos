@@ -30,8 +30,8 @@ from Week 10 it is a set of shared rooms of cards in
 <https://lecture-demos.fly.dev/>: sign-in with
 [better-auth](https://www.better-auth.com/), SQLite through
 [Drizzle](https://orm.drizzle.team/), and server-sent events so everyone in a
-room sees each change. The front page, dressed as a classifieds site, carries
-a live feed of every card created, edited or deleted in any room. Every request,
+room sees each change. The front page, dressed as a classifieds site, carries a
+live feed of every card created, edited or deleted in any room. Every request,
 and every thing a person does, writes one line to the log that `fly logs` shows.
 The static half's artefacts went out with the weeks they were built for.
 
@@ -52,13 +52,11 @@ pnpm dev
 <http://localhost:4321> and keeps its database in `.data/` on your machine, so
 your copy starts empty and never touches the deployed one.
 
-## Check-ins
+## During the lecture
 
 At points during the lecture the slides stop and you take the demo over: what
-the agent has done gets revealed on the projector, and one "yes, and" from you —
-the premise set at the launch, pushed further — is typed in and run. There is
-nothing to prepare and no blank to fill in — half a minute with the person next
-to you, then call it out.
+the agent has done gets shown on the projector, and one suggestion from the
+class is typed in and run. There is nothing to prepare.
 
 The run is pushed after the lecture rather than during it, so pulling
 mid-session won't track the projector — watch the screen instead. Afterwards, a
